@@ -1,0 +1,19 @@
+def auto_n(method, f, a, b, exact, eps=1e-5, n=2):
+    while n < 100000:
+        val = method(f, a, b, n)
+        err = abs(val - exact)
+        if err <= eps:
+            return n, val, err
+        n *= 2
+    return n, val, err
+
+
+# Для f3 = exp(-x^2), [0;1], exact=0.7468241328
+f3 = lambda x: math.exp(-x**2)
+for name, method in [
+    ("middle", middle_rectangles),
+    ("trapezoid", trapezoid),
+    ("simpson", simpson),
+]:
+    n, val, err = auto_n(method, f3, 0, 1, 0.7468241328)
+    print(f"{name:10s}: n={n}, I={val:.10f}, err={err:.2e}")
